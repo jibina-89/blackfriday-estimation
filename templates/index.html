@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Black Friday Purchase Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+            max-width: 400px;
+            margin: auto;
+        }
+        input[type="text"], input[type="submit"] {
+            margin: 10px 0;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>🛍️ Black Friday Purchase Predictor</h2>
+    <form action="/predict" method="post">
+        Gender (0=Female, 1=Male): <input type="text" name="Gender" required>
+        Age (encoded): <input type="text" name="Age" required>
+        Occupation: <input type="text" name="Occupation" required>
+        City Category (encoded): <input type="text" name="City_Category" required>
+        Stay in Current City (Years): <input type="text" name="Stay_In_Current_City_Years" required>
+        Marital Status (0/1): <input type="text" name="Marital_Status" required>
+        Product Category 1: <input type="text" name="Product_Category_1" required>
+        Product Category 2: <input type="text" name="Product_Category_2">
+        Product Category 3: <input type="text" name="Product_Category_3">
+        <input type="submit" value="Predict">
+    </form>
+
+    <!-- Show prediction if available -->
+    <div class="result">
+        {% if prediction_text %}
+            <h3>{{ prediction_text }}</h3>
+        {% endif %}
+    </div>
+</body>
+</html>

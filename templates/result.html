@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+        }
+        .prediction-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007BFF;
+            font-weight: bold;
+        }
+        a:hover {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h2>🛒 Prediction Result</h2>
+    <div class="prediction-box">
+        <p><strong>Predicted Purchase Amount:</strong></p>
+        <h3>₹ {{ prediction }}</h3>
+    </div>
+    <a href="/">🔙 Back to Home</a>
+</body>
+</html>
